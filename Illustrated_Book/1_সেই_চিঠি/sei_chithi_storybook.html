@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F4F9FD">
+<title>সেই চিঠি — ইলিয়াস ফারুকী | চিত্রিত গল্পবই</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap">
+<style>
+  :root { --ink:#0b2a4a; --navy:#2563eb; --teal:#0d9488; --aqua:#0891b2; --sky:#bae6fd; --frost:#b8d4ea; --paper:#f4f9fd; --panel:#ddebf6; --white:#ffffff; --accent:var(--teal); --muted:var(--navy); --line:var(--frost); }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); background:var(--paper); min-height:100svh; font-family:"Noto Sans Bengali","Nirmala UI","Noto Sans",sans-serif; font-weight:400; }
+  button, select { font:inherit; }
+  button { cursor:pointer; }
+  button:disabled { opacity:.3; cursor:default; }
+  button:focus-visible, a:focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
+  .toolbar { max-width:1280px; margin:auto; padding:22px 32px; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .brand { font-size:17px; font-weight:700; }
+  .brand small { display:block; margin-top:3px; color:var(--navy); font-size:11px; font-weight:400; letter-spacing:.05em; }
+  .tools { display:flex; gap:10px; }
+  .tool { border:1px solid var(--frost); border-radius:0; background:transparent; color:var(--navy); padding:8px 13px; font-size:13px; font-weight:600; min-height:40px; }
+  .tool:hover, .tool[aria-pressed="true"] { background:var(--sky); color:var(--teal); }
+  a.tool { text-decoration:none; display:inline-flex; align-items:center; }
+  main { width:min(1260px,100%); margin:5px auto 0; padding:0 32px; }
+  .book-stage { position:relative; perspective:2400px; perspective-origin:50% 42%; outline:none; touch-action:pan-y; }
+  .spread { position:relative; display:grid; grid-template-columns:1fr 1fr; align-items:stretch; background:var(--white); isolation:isolate; outline:1px solid var(--frost); transform-style:preserve-3d; box-shadow:0 0 0 1px #b8d4ea66, 0 6px 18px #0b2a4a18, 0 18px 42px #0b2a4a1f, 0 36px 64px -12px #0891b21a; }
+  .spread::after { content:""; position:absolute; top:0; bottom:0; left:50%; width:42px; transform:translateX(-50%); background:linear-gradient(90deg,transparent,#0891b214 28%,#0b2a4a1f 48%,#ffffffd9 52%,#0d948812 72%,transparent); pointer-events:none; z-index:2; }
+  .page { position:relative; min-width:0; min-height:700px; padding:34px 42px 48px; background-color:var(--white); }
+  .page-left { display:flex; flex-direction:column; background-color:var(--panel); box-shadow:inset -22px 0 28px -24px #0b2a4a22; }
+  .page-right { box-shadow:inset 22px 0 28px -24px #0b2a4a18; }
+  .running-head { color:var(--navy); font-size:10px; font-weight:400; letter-spacing:.13em; padding-bottom:15px; border-bottom:1px solid var(--frost); margin:0 0 30px; }
+  .page-left .running-head { text-align:left; }
+  .page-right .running-head { text-align:right; }
+  .artwork { margin:auto -18px; }
+  .artwork img { width:100%; height:auto; display:block; }
+  .artwork figcaption { margin:24px 18px 0; color:var(--navy); text-align:center; font-size:12px; font-weight:400; line-height:1.9; }
+  .scene-number { display:block; color:var(--navy); font-size:11px; font-weight:400; margin-bottom:8px; letter-spacing:.1em; }
+  .scene-title { font-weight:700; font-size:clamp(21px,2vw,29px); line-height:1.6; margin:0 0 25px; }
+  .story-text { font-size:clamp(16px,1.38vw,18px); line-height:1.7; }
+  .story-text p { margin:0 0 19px; }
+  .story-text p:first-child::first-letter { color:var(--teal); font-size:1.55em; font-weight:700; }
+  .folio { position:absolute; bottom:18px; left:40px; right:40px; text-align:center; color:var(--navy); font-size:12px; font-weight:400; }
+  .en-box { margin:25px 0 12px; padding-top:18px; border-top:1px solid var(--frost); font-size:14px; line-height:1.7; color:var(--navy); }
+  .en-box strong { font-size:10px; font-weight:400; letter-spacing:.12em; }
+  .en-box p { margin:10px 0 0; }
+  .en-box[hidden] { display:none; }
+  .closed-book { display:block; max-width:490px; margin:auto; background:var(--white); outline:1px solid var(--frost); border-left:13px solid var(--teal); box-shadow:0 0 0 1px #b8d4ea66, 4px 8px 22px #0b2a4a1c, 12px 24px 48px #0b2a4a22, 0 32px 56px -10px #0891b21a; }
+  .closed-book::after { display:none; }
+  .cover { min-height:660px; padding:38px 28px 32px; text-align:center; display:flex; flex-direction:column; align-items:center; background:var(--white); }
+  .cover-kicker { margin:0; font-size:11px; font-weight:400; letter-spacing:.15em; color:var(--navy); }
+  .cover h1 { font-size:62px; font-weight:700; line-height:1.5; margin:16px 0 0; }
+  .cover-author { margin:0 0 22px; font-size:18px; font-weight:400; color:var(--navy); }
+  .cover img { width:calc(100% + 25px); display:block; margin:auto 0; }
+  .cover.front-cover { min-height:0; padding:0; overflow:hidden; }
+  .front-cover img { width:100%; height:auto; margin:0; }
+  .front-cover .open-book { margin:18px 20px 22px; }
+  .cover-note { color:var(--navy); font-size:12px; font-weight:400; line-height:1.9; margin:22px 0; }
+  .open-book { padding:10px 25px; border:0; color:var(--white); background:var(--teal); font-size:14px; font-weight:600; min-height:44px; }
+  .open-book:hover { background:var(--navy); }
+  .back-cover { justify-content:center; gap:20px; }
+  .back-cover .end-mark { font-size:35px; color:var(--teal); }
+  .back-cover h2 { font-size:29px; font-weight:700; margin:0; }
+  .back-cover p { max-width:290px; font-size:15px; line-height:1.7; }
+  .back-cover a { color:var(--teal); font-size:13px; font-weight:600; text-decoration:none; text-underline-offset:5px; }
+  .back-cover a:hover { color:var(--navy); text-decoration:underline; }
+  .reader-nav { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:20px; padding:28px 0 12px; }
+  .nav-button { background:transparent; border:1px solid var(--frost); color:var(--navy); border-radius:50%; width:46px; height:46px; font-size:23px; }
+  .nav-button:hover:enabled { background:var(--sky); color:var(--teal); }
+  #prevBtn { justify-self:end; }
+  #nextBtn { justify-self:start; }
+  .position { min-width:160px; text-align:center; font-size:12px; font-weight:400; color:var(--navy); }
+  .position p { margin:0 0 10px; }
+  .progress-track { width:130px; height:2px; margin:auto; background:var(--frost); }
+  .progress-fill { height:100%; width:0; background:var(--teal); transition:width .35s; }
+  .reading-hint { text-align:center; font-size:11px; font-weight:400; line-height:1.9; color:var(--navy); margin:4px 0 24px; }
+  footer { padding:0 20px 24px; text-align:center; font-size:11px; font-weight:400; line-height:1.8; color:var(--navy); }
+  footer a { color:var(--teal); font-weight:600; text-decoration:none; text-underline-offset:3px; }
+  footer a:hover { color:var(--navy); text-decoration:underline; }
+  dialog { width:min(520px,calc(100% - 32px)); max-height:80svh; border:1px solid var(--frost); background:var(--white); color:var(--ink); padding:26px; }
+  dialog::backdrop { background:#0b2a4a66; }
+  .contents-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+  .contents-head h2 { margin:0; font-size:25px; font-weight:700; }
+  .contents-list { list-style:none; margin:0; padding:0; }
+  .contents-list button { width:100%; display:flex; gap:15px; text-align:left; align-items:baseline; padding:13px 0; background:none; border:0; border-bottom:1px solid var(--frost); color:var(--ink); font-size:15px; font-weight:600; }
+  .contents-list button:hover { color:var(--teal); background:var(--sky); }
+  .contents-list span { color:var(--navy); min-width:22px; font-size:12px; font-weight:400; }
+  .turning-leaf { position:absolute; top:0; bottom:0; width:50%; z-index:12; pointer-events:none; transform-style:preserve-3d; backface-visibility:hidden; overflow:hidden; will-change:transform; }
+  .turning-leaf.forward { right:0; transform-origin:left center; animation:turn-forward .88s cubic-bezier(.18,.7,.16,1) both; }
+  .turning-leaf.backward { left:0; transform-origin:right center; animation:turn-backward .88s cubic-bezier(.18,.7,.16,1) both; }
+  .turning-leaf .page { min-height:100%; height:100%; }
+  .turning-leaf::before { content:""; position:absolute; inset:0; z-index:4; pointer-events:none; mix-blend-mode:multiply; }
+  .turning-leaf.forward::before { background:linear-gradient(90deg,#0b2a4a00 0%,#0b2a4a14 38%,#ffffffb3 51%,#0d948824 68%,#0b2a4a40 100%); animation:fold-light .88s ease both; }
+  .turning-leaf.backward::before { background:linear-gradient(270deg,#0b2a4a00 0%,#0b2a4a14 38%,#ffffffb3 51%,#0d948824 68%,#0b2a4a40 100%); animation:fold-light .88s ease both; }
+  .turning-leaf.cover-leaf { width:100%; max-width:490px; left:50%; right:auto; margin-left:-245px; background:var(--white); transform-origin:left center; }
+  .turning-leaf.cover-leaf.backward { transform-origin:right center; }
+  .page-shadow { position:absolute; top:0; bottom:0; width:50%; z-index:11; pointer-events:none; }
+  .page-shadow.forward { left:0; background:linear-gradient(90deg,transparent 10%,#0b2a4a2e 100%); animation:cast-shadow .88s ease both; }
+  .page-shadow.backward { right:0; background:linear-gradient(270deg,transparent 10%,#0b2a4a2e 100%); animation:cast-shadow .88s ease both; }
+  .page-shadow.cover-shadow { left:50%; width:min(490px,100%); margin-left:-245px; background:linear-gradient(90deg,transparent 20%,#0b2a4a26 100%); }
+  .book-stage.is-turning .spread:not(.turning-leaf) { animation:page-settle .88s ease both; }
+  @keyframes turn-forward {
+    0% { transform:rotateY(0) translateZ(0); box-shadow:0 0 0 #0b2a4a00; }
+    32% { transform:rotateY(-58deg) translateZ(28px); box-shadow:-18px 10px 40px #0b2a4a33; }
+    100% { transform:rotateY(-178deg) translateZ(0); box-shadow:0 0 0 #0b2a4a00; }
+  }
+  @keyframes turn-backward {
+    0% { transform:rotateY(0) translateZ(0); box-shadow:0 0 0 #0b2a4a00; }
+    32% { transform:rotateY(58deg) translateZ(28px); box-shadow:18px 10px 40px #0b2a4a33; }
+    100% { transform:rotateY(178deg) translateZ(0); box-shadow:0 0 0 #0b2a4a00; }
+  }
+  @keyframes fold-light { 0% { opacity:.12; } 36% { opacity:.95; } 100% { opacity:.18; } }
+  @keyframes cast-shadow { 0% { opacity:0; } 30% { opacity:.85; } 100% { opacity:0; } }
+  @keyframes page-settle { 0% { opacity:.78; } 100% { opacity:1; } }
+  @media (min-width:761px) and (max-width:1050px) { .page { padding:28px 30px 48px; } .story-text { font-size:16px; } }
+  @media (max-width:760px) {
+    .toolbar { padding:18px 18px 22px; gap:8px; } .brand { font-size:15px; } .brand small { font-size:9px; }
+    .tools { gap:6px; } .tool { padding:7px 10px; font-size:11px; }
+    main { padding:0 17px; max-width:560px; }
+    .spread { display:block; } .spread::after { display:none; }
+    .page { min-height:620px; padding:25px 27px 48px; }
+    .page-left { background-color:var(--white); }
+    .spread[data-face="art"] .page-right, .spread[data-face="text"] .page-left { display:none; }
+    .spread[data-face="art"] .page-left { display:flex; }
+    .artwork { margin:auto -12px; } .artwork figcaption { margin:24px 15px; font-size:13px; }
+    .scene-title { font-size:25px; } .story-text { font-size:17px; line-height:1.7; }
+    .cover { min-height:600px; padding:30px 20px; } .cover h1 { font-size:54px; }
+    .closed-book { max-width:420px; } .reader-nav { padding-top:25px; gap:10px; }
+    .turning-leaf { width:100%; }
+    .turning-leaf.cover-leaf, .page-shadow.cover-shadow { max-width:100%; left:0; margin:0; }
+    .page-shadow.forward, .page-shadow.backward { width:100%; left:0; right:0; }
+  }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+</style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">সেই চিঠি<small>কালি ও জলরঙে একটি গল্প</small></div>
+    <div class="tools">
+      <a class="tool" href="../../index.html">প্রচ্ছদ</a>
+      <a class="tool" href="../../chitra/index.html">চিত্রিত</a>
+      <button class="tool" id="contentsBtn" type="button" aria-haspopup="dialog">সূচিপত্র</button>
+      <button class="tool" id="toggleEnBtn" type="button" aria-pressed="false">EN সারাংশ</button>
+    </div>
+  </header>
+  <main>
+    <div id="bookContainer" class="book-stage" tabindex="-1" aria-label="সেই চিঠি গল্পবই"></div>
+    <nav class="reader-nav" aria-label="বইয়ের পৃষ্ঠা পরিবর্তন">
+      <button class="nav-button" id="prevBtn" type="button" aria-label="আগের পৃষ্ঠা" title="আগের পৃষ্ঠা (←)">←</button>
+      <div class="position"><p id="pageIndicator" role="status" aria-live="polite" aria-atomic="true">প্রচ্ছদ</p><div class="progress-track" aria-hidden="true"><div id="progressFill" class="progress-fill"></div></div></div>
+      <button class="nav-button" id="nextBtn" type="button" aria-label="পরের পৃষ্ঠা" title="পরের পৃষ্ঠা (→)">→</button>
+    </nav>
+    <p class="reading-hint" id="readingHint">পাতা ওল্টাতে ← → ব্যবহার করুন</p>
+  </main>
+  <footer>ইলিয়াস ফারুকীর <a href="https://www.eliasfaruqui.com/lekha/short-story/1.html" target="_blank" rel="noopener">মূল গল্প</a> অবলম্বনে · সংক্ষিপ্ত চিত্রিত রূপ</footer>
+  <dialog id="contentsDialog" aria-labelledby="contentsTitle">
+    <div class="contents-head"><h2 id="contentsTitle">সূচিপত্র</h2><button class="tool" id="closeContentsBtn" type="button" aria-label="সূচিপত্র বন্ধ করুন">✕</button></div>
+    <ol class="contents-list" id="contentsList"></ol>
+  </dialog>
+  <noscript><p style="text-align:center">গল্পবইটি পড়তে JavaScript চালু করুন। <a href="https://www.eliasfaruqui.com/lekha/short-story/1.html">মূল গল্প পড়ুন</a>।</p></noscript>
+<script>
+const STORY_PAGES = [
+  {
+    num: "১",
+    title: "মাঘের ভোর ও ইস্পাতের আলমারি",
+    img: "story_panels/panel_01.jpg",
+    paragraphs: [
+      "মাঘের শীতের খুব ভোরের ঘন কুয়াশার মতো আবছা দৃষ্টি নিয়ে আবছার আলী তার বিবাহের সময় উপহার পাওয়া ইস্পাতের আলমারির সামনে এসে দাঁড়ালেন। গলায় ঝোলানো চাবির গোছা খুলে নিয়ে কাঁপা হাতে প্রথম চেষ্টাতেই চাবিটা জায়গামতো প্রবেশ করিয়ে আলমারির ডালাটা খুললেন।",
+      "ডালার একটা ছোট কুঠুরি থেকে আরেকটা চাবি বের করে বাম দিকের দেরাজটা খুলে অতি যত্নে রাখা একটি পুরোনো চিঠি বের করলেন। চিঠির খামে প্রাপকের নামের জায়গায় তার স্ত্রী ইলোরা বেগমের নাম লেখা। চিঠির প্রেরক ছিলেন তার স্ত্রীর বিবাহ পূর্ব প্রেমিক নাওরা—হয়ত ছদ্মনাম। তবে চিঠির “সোনাপাখি” সম্বোধনে স্পষ্ট বোঝা যায় যে চিঠিটা তার প্রেমিকের লেখা। এবং সবচেয়ে মজার বিষয় হলো, চিঠিটা বিলির দায়িত্ব ছিলো আবছার আলীর। তিনি ডাক বিভাগে ডাক হরকরার চাকরি করতেন।"
+    ],
+    en: "In the dense winter fog of a Magh dawn, elderly Absar Ali stands before the steel almirah gifted at his wedding. With trembling hands he unlocks a hidden inner drawer and takes out an old letter addressed to his wife, Ilora Begum, from her pre-marital lover, Naora—a letter that Absar Ali himself, as the village postman, had been entrusted to deliver."
+  },
+  {
+    num: "২",
+    title: "ডাক হরকরার শুরু",
+    img: "story_panels/panel_02.jpg",
+    paragraphs: [
+      "টগবগে যুবক আবছার আলী। যে বয়সে মানুষ বাপের ঘাড়ে সওয়ার হয়ে রোমিও হয়ে পাড়া মাতায়, সেই বয়সেই তাকে অন্নের সন্ধানে মাঠে নামতে হয়েছিলো। নবম শ্রেণিতে এসেই লেখাপড়ায় যতি টানতে বাধ্য হন তিনি। কারণ আর কিছু না—তার বাবা ঈমান আলী আর সংসার টানতে পারছিলেন না।",
+      "আবছার আলীর বাবার টাকা-পয়সা আয়-আমদানি ঠিকমতো না করতে পারলেও সন্তান আমদানির কমতি ছিলো না। ওরা ছিলো এগারো ভাই-বোন। সুতরাং বড় সন্তান হওয়ার দায় শোধ করতে চাকরির চেষ্টায় স্থানীয়ভাবে ডাক পিওন হিসেবে নিয়োগ পেয়ে যান। শুরু হয় তার ডাক হরকরার জীবন। সুকান্ত ভট্টাচার্যের “রানার” তাকে দারুণভাবে অনুপ্রাণিত করেছিলো।"
+    ],
+    en: "As a spirited youth, Absar Ali had to leave school in the ninth grade to support his ailing father, Iman Ali, and ten younger siblings. He took a job as a local village postman (dak harkara), inspired by Sukanta Bhattacharya's poem 'Runner'—grateful for steady government work close to home."
+  },
+  {
+    num: "৩",
+    title: "সংসারের ভার",
+    img: "story_panels/panel_03.jpg",
+    paragraphs: [
+      "বাবা অসুস্থ কর্মহীন, মা-ও চলৎশক্তিহীন হয়ে বিছানায়। সংসারে অচলাবস্থা। আবছার আলীকেই ঘরের সব কাজ করতে হয়, আবার চাকরিও সামাল দিতে হয়।",
+      "ছোটবেলা থেকেই আবছার আলী আহ্লাদি ছিলেন না। অন্য আট-দশটা বাপ-বেটার মতো তিনি কখনো বাপের কাঁধে চড়ে ঘুরে বেড়ানোর সুযোগ পাননি, কিংবা পাড়ভাঙা নদীতে ঝাঁপ দিয়ে পড়ার সুযোগ পাননি। সুতরাং আবছার আলীর রসহীন জীবন কাটা ঘুড়ির মতো বাতাসে এদিক-ওদিক দুলতে দুলতে সামনে এগিয়ে যেতে থাকলো।"
+    ],
+    en: "With his father unwell and out of work and his mother bedridden, Absar Ali shouldered both household chores and his postal duties alone. Deprived of a carefree childhood, his joyless life drifted forward like a cut kite in the wind."
+  },
+  {
+    num: "৪",
+    title: "হ্যাজাক বাতির আলোয় বিয়ে",
+    img: "story_panels/panel_04.png",
+    paragraphs: [
+      "খোঁড়া জীবন, আধা কাঁচড়া সংসার। সবদিক সামাল দিতে বাড়িতে একজন নেতৃস্থানীয় মানুষের প্রয়োজন হয়ে দাঁড়ালো। কিন্তু একজন রানারের আয় কত! কে তাকে কনে দেবে? তবুও খোঁজ শুরু হলো—এবং গ্রামের পশ্চিম পাড়ার মেয়ে ইলোরার খোঁজ পাওয়া গেল।",
+      "হাই স্কুল বোর্ড পাশ করা, কিন্তু প্রেমিকের হাত ধরে একবার ঘর পালানো ফিরে আসা মেয়ে—বিয়ের বাজারে বড় যৌতুক ছাড়া অচল। তাই মেয়ের পরিবার পাত্র হাতছাড়া করতে চাইলো না। ইলোরার অহমে আঘাত লাগলেও বাড়ির লোকজনের খোঁটার সামনে তার প্রতিবাদ টিকলো না। এক সন্ধ্যায়, হ্যাজাক বাতির আলোতে, মসজিদের ইমাম, এলাকার মাতুব্বর ও দুই পরিবারের উপস্থিতিতে আবছার আর ইলোরার শুভবিবাহ সম্পন্ন হয়ে গেলো।"
+    ],
+    en: "Needing someone to help manage the household, Absar's family found Ilora—an educated young woman whose past elopement made her family eager to settle her marriage without a heavy dowry. One evening, beneath the glow of a petromax lantern, Absar and Ilora were married."
+  },
+  {
+    num: "৫",
+    title: "নিয়মমাফিক সংসার ও নীরবতা",
+    img: "story_panels/panel_05.png",
+    paragraphs: [
+      "বিয়ের পর প্রথম কয়েকটা বছর ইলোরা বুঝতেই পারেনি, সংসার নামের জিনিসটার আসল অর্থ কী। আবছার মানুষটা খারাপ ছিলেন না, বরং ভালোই। তবে তার ভালোবাসারও যেন একটা সরকারি দপ্তর ছিলো—সময়মতো খুলতো, সময়মতো বন্ধ হতো।",
+      "ডাক বিলি, সংসারের হিসাব, বাবার ওষুধ, মায়ের পথ্য, ছোট ভাইবোনের পড়াশোনা—সবকিছু মিলিয়ে তার জীবনটা এমন ছিলো, যেখানে ভালোবাসার জন্য আলাদা কোনো কলাম রাখা হয়নি। এত কিছুর পরও একটা চিঠির কথা তাকে সবসময় সচেতন করে রাখতো।"
+    ],
+    en: "Ilora struggled to grasp the meaning of domestic life. Absar was not a bad man, yet even his affection seemed to run like a government office—opening and closing on schedule. Amid mail routes, medicines, and bills, there was no separate column for love, while the hidden letter kept him constantly on guard."
+  },
+  {
+    num: "৬",
+    title: "বর্ষার খবর ও পুত্রসন্তান",
+    img: "story_panels/panel_06.png",
+    paragraphs: [
+      "বিয়ের পর বছর যায় কিন্তু সন্তানের দেখা নেই। আবছার আলীর কাছে বিষয়টা দুঃখের চেয়ে হিসাবের বেশি, কিন্তু প্রতিবেশীদের ফিসফিস আর ইলোরার ভেতরের শূন্যতা বাড়তে থাকে। অবশেষে মন ভোলানো বর্ষার ঝুমুরঝুমুর সুরে খবরটা এলো—ইলোরা সন্তানসম্ভবা।",
+      "সময় এগিয়ে গেলো। আবছার আলী পুত্রসন্তানের বাবা হলেন। ছেলেকে দোয়া করলেন, ‘মানুষ হইস। নিজের চেয়ে অন্যের কষ্টটা আগে বুঝতে শিখবি।’ কিন্তু একটা সমস্যা প্রকট হলো—আবছার আলী যখনই মা ও ছেলেকে একত্রে দেখতেন, একটি চিঠি তার চোখের সামনে ভেসে উঠতো! ইলোরাও মাঝে মাঝে ছেলেটার দিকে তাকিয়ে অদ্ভুতভাবে চুপ হয়ে যেতো।"
+    ],
+    en: "After childless years filled with neighbors' whispers, the monsoon brought news that Ilora was expecting. When their son was born, Absar blessed him to understand others' pain first—yet whenever he saw mother and child together, the hidden letter haunted his mind, and Ilora too would fall strangely silent."
+  },
+  {
+    num: "৭",
+    title: "সবার খবর পৌঁছে দেওয়া ডাকপিওন",
+    img: "story_panels/panel_07.png",
+    paragraphs: [
+      "ডাক হরকরা আবছার আলী—চিঠি নিয়েই যার কাজকারবার—ধীরে ধীরে এলাকার পরিচিত মানুষ হয়ে উঠলেন। মানুষের সুখের চিঠি তিনি পৌঁছে দিয়েছেন, দুঃখের চিঠিও।",
+      "চাকরির নিয়োগপত্র, প্রেমপত্র, তালাকের নোটিশ, বিদেশ যাওয়ার কাগজ, মৃত্যুসংবাদ—মানুষের জীবনের যত রকম খবর আছে, সবই তার হাত দিয়ে মানুষের ঘরে ঘরে পৌঁছে যেতো। কিন্তু নিজের ঘরের যে চিঠিটা তাকে ঝড়ের এলান দিলো, তাকে তিনি এড়িয়ে যেতেন।"
+    ],
+    en: "Over the years, Absar became a familiar figure delivering every joy and sorrow—job offers, love letters, divorce notices, foreign visas, and death news. He delivered everyone else's truth, while avoiding the one letter inside his own home."
+  },
+  {
+    num: "৮",
+    title: "ইলোরা বিদায় নিলেন",
+    img: "story_panels/panel_08.png",
+    paragraphs: [
+      "ইলোরাও সময়ের সঙ্গে সঙ্গে নীরব হতে থাকলো। টানাটানির পালভরা সংসার, অপুষ্টি আর অবহেলায় নীরবে ভেতরে ক্ষয় বাসা বাঁধলো। এবং একদিন তাকেই সঙ্গী করে সে বিদায় নিলো।",
+      "বাড়ির উঠানে তখন শীতের কুয়াশা। আবছার আলী উঠোনের খাটিয়ায় চাদরে ঢাকা তার স্ত্রীর নিথর দেহের দিকে তাকিয়ে থাকলেন। কেউ তার চোখে লোনা দেখেনি। তবে তার ভেতরে কষ্টের লাভা থেকে থেকে উতলে উঠতে চাইছিলো।"
+    ],
+    en: "Ilora grew quieter with time until poverty, malnutrition, and silent neglect took her life. In the misty winter courtyard, Absar stood gazing at her shrouded body on the bamboo bier—dry-eyed on the outside, though a lava of grief surged within."
+  },
+  {
+    num: "৯",
+    title: "ফিকে কালির চিঠি",
+    img: "story_panels/panel_09.png",
+    paragraphs: [
+      "স্ত্রীর শেষ কাজ শেষ করে তিনি আবারো আলমারিটা খুললেন। চিঠিটা হাতে নিলেন—বহু বছর থেকে যে চিঠিটা তার প্রাপকের আশায় ছিলো, যার প্রেরক ছিলো নাওরা। চিঠির কাগজের বয়স হয়েছে, কালির রং ফিকে। তিনি প্রথম কয়েকটি লাইন পড়ে থেমে গেলেন, গভীরভাবে শ্বাস নিলেন, তারপর আবার পড়লেন।",
+      "খোলা জানালার পাশে গিয়ে দাঁড়ালেন। বাইরে তখন রহস্যঘেরা কুয়াশা। চিঠির কয়েকটি শব্দ তার চোখের সামনে বারবার ভেসে উঠছিলো—একই সাথে শিশুটির কথা, একটি প্রতিশ্রুতির কথা, এবং একটি অপেক্ষার কথা। তিনি এমন এক সত্যকে নিজের কাছে রেখে দিলেন, কারণ হয়তো তিনি জানতেন—কিছু চিঠি বিলি করার জন্য আসে না, কিছু চিঠি মানুষের বুকের ভেতর ডাকঘর হয়ে বসে থাকে।"
+    ],
+    en: "After the funeral, Absar reopened the almirah and reread the faded letter by the misty window. Its lines spoke of a child, a promise, and a waiting—words that forced him to re-examine his entire life. Some letters, he realized, do not arrive to be delivered; they sit inside a person's chest like a post office."
+  },
+  {
+    num: "১০",
+    title: "সত্যের ঠিকানায় চিঠি",
+    img: "story_panels/panel_10.png",
+    paragraphs: [
+      "ইলোরা মারা যাওয়ার অনেক বছর পর, ছেলেটা পড়াশোনা শেষ করে বিদেশে চলে গেলো। আবছার আলীর মনে হলো মিথ্যাকে মুকুট বানিয়ে কী লাভ! ছেলেকে বিদেশ পাঠিয়ে তিনি যেন সত্য থেকে নিজেকে লুকোতে চেয়েছিলেন। কিন্তু একদিন ছেলের কাছ থেকে ফোন পেলেন—‘বাবা আমি দেশে আসছি।’",
+      "সেই রাতে তিনি আবার আলমারি খুলে বসলেন। গোপন কুঠুরি থেকে চিঠিটা বের করলেন এবং অনেকক্ষণ হাতে নিয়ে বসে থাকলেন। তারপর চিঠিটা একটা খামে ভরে ছেলের বিদেশের ঠিকানায় পাঠিয়ে দিলেন। সঙ্গে এক লাইনের ছোট্ট একটি চিরকুট: “তোর মায়ের নামে আসা একটা চিঠি। তোর জানার অধিকার আছে।”"
+    ],
+    en: "Years later, after their son finished his studies and moved abroad—and then called to say he was coming home—Absar decided he could no longer wear a crown of silence. That night, he mailed the old letter to his son's foreign address with a one-line note: 'A letter that came in your mother's name. You have the right to know.'"
+  },
+  {
+    num: "১১",
+    title: "বুকে রেখেই মানুষ করেছি",
+    img: "story_panels/panel_11.png",
+    paragraphs: [
+      "বেশ কয়েকদিন পর ছেলে ফোন করলো। ওপাশে তখন সব কিছু নীরব। তারপর হঠাৎ যেন শব্দের বোমা ফাটলো—‘বাবা... তুমি চিঠিটা এতোদিন কেন রেখে দিয়েছিলে! তুমি কি সব জানতে?’ আবছার আলী চোখ বন্ধ করে ধীরে ধীরে বললেন, ‘সব মানুষ সবকিছু জানে না রে। কিছু মানুষ শুধু কিছু সত্যের পাহারাদার হয়ে বাঁচে। হয়ত আমিও তাই।’",
+      "ছেলে প্রশ্ন করলো, ‘আমি কি তোমার ছেলে না?’ প্রশ্নটা শুনে আবছার আলী দীর্ঘশ্বাস ফেললেন। তারপর বললেন, ‘তুই আমার ছেলে কি না, এই হিসাবটা না হয়ে তুই করিস। কিন্তু আমি তো তোকে বুকে রেখেই মানুষ করেছি।’ ওপাশে কান্নার শব্দ। আবছার আলী চুপচাপ—কারণ তার কাছে আর কোনো জবাব ছিলো না।"
+    ],
+    en: "Days later, the son called in anguish: 'Why did you keep it? Am I not your son?' Closing his eyes, Absar replied softly: 'Some people live only as guardians of certain truths. You can do the math on whether you are my son or not—but I raised you holding you to my chest.'"
+  },
+  {
+    num: "১২",
+    title: "খালি আলমারি ও কুয়াশায় প্রস্থান",
+    img: "story_panels/panel_12.png",
+    paragraphs: [
+      "পরদিন সকালে অভ্যাসমতো আবছার আলী আবার আলমারির সামনে দাঁড়ালেন। সেই পুরোনো ইস্পাতের আলমারি—যার এখন ঐতিহাসিক জং ধরা হাতল, আর ভেতরের ছোট কুঠুরি খালি। হঠাৎ তার নিজেকে প্রচুর হালকা মনে হলো, যেন জীবনের সবচেয়ে ভারী জিনিসটা থেকে তিনি মুক্ত।",
+      "মুক্ত জানালার পাশে বাইরে তখন মাঘের ভোর—ঘন কুয়াশায় সব আবছা। দরজার চৌকাঠে দাঁড়িয়ে তিনি মনে মনে বললেন, “ইলোরা, তোমার কাছে চিঠিটা পৌঁছাতে পারিনি। কিন্তু তোমার ছেলের কাছে ঠিকই পৌঁছে দিয়েছি।” তারপর তিনি কুয়াশার মধ্যে বেরিয়ে গেলেন। পেছনে পড়ে রইলো খোলা, খালি ও স্মৃতিময় ইস্পাতের আলমারি—যেন বহু বছরের একটি গুরুত্বপূর্ণ ডাকঘর অবশেষে বন্ধ ঘোষণা করা হলো।"
+    ],
+    en: "The next morning, standing before the empty compartment of the rusted almirah, Absar felt weightless for the first time. Stepping onto the threshold into the Magh mist, he whispered silently to Ilora that he had finally delivered the letter to her son—leaving behind the open, empty almirah like a post office finally closed."
+  }
+];
+
+// Each scene has two physical pages: illustration, then prose.
+// Wide screens turn both together; narrow screens turn one at a time.
+const mobileQuery = window.matchMedia('(max-width: 760px)');
+const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+const lastLeaf = STORY_PAGES.length * 2 + 1;
+const bookContainer = document.getElementById('bookContainer');
+const pageIndicator = document.getElementById('pageIndicator');
+const progressFill = document.getElementById('progressFill');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const toggleEnBtn = document.getElementById('toggleEnBtn');
+const contentsDialog = document.getElementById('contentsDialog');
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+let leaf = 0;
+let showEnglish = false;
+let turning = false;
+let turnTimer;
+
+function normalizedLeaf(value) {
+  const bounded = Math.max(0, Math.min(lastLeaf, value));
+  return !mobileQuery.matches && bounded > 0 && bounded < lastLeaf && bounded % 2 === 0 ? bounded - 1 : bounded;
+}
+
+function render() {
+  if (leaf === 0) {
+    bookContainer.innerHTML = `<section class="spread closed-book" aria-label="প্রচ্ছদ"><div class="cover front-cover">
+      <img src="story_panels/cover.png" alt="সেই চিঠি — ইলিয়াস ফারুকী। চিত্রিত ছোটগল্পের প্রচ্ছদ: পুরোনো আলমারির সামনে চিঠি হাতে আবছার আলী।" width="1086" height="1448" fetchpriority="high">
+      <button class="open-book" type="button" data-action="open">বইটি খুলুন &nbsp; →</button>
+    </div></section>`;
+    pageIndicator.textContent = 'প্রচ্ছদ';
+  } else if (leaf === lastLeaf) {
+    bookContainer.innerHTML = `<section class="spread closed-book" aria-label="শেষ প্রচ্ছদ"><div class="cover back-cover">
+      <span class="end-mark" aria-hidden="true">❧</span><h2>সমাপ্ত</h2>
+      <p>সেই চিঠি<br>ইলিয়াস ফারুকী</p><p class="cover-note">মূল গল্পের সংক্ষিপ্ত চিত্রিত রূপ।<br>ইংরেজি অংশে প্রতিটি দৃশ্যের সারাংশ দেওয়া হয়েছে।</p>
+      <a href="https://www.eliasfaruqui.com/lekha/short-story/1.html" target="_blank" rel="noopener">সম্পূর্ণ মূল গল্প পড়ুন ↗</a>
+      <button class="open-book" type="button" data-action="restart">আবার পড়ুন &nbsp; ↺</button>
+    </div></section>`;
+    pageIndicator.textContent = 'শেষ প্রচ্ছদ';
+  } else {
+    const idx = Math.floor((leaf - 1) / 2);
+    const page = STORY_PAGES[idx];
+    const left = idx * 2 + 1;
+    const face = leaf % 2 ? 'art' : 'text';
+    bookContainer.innerHTML = `<article class="spread" data-face="${face}" aria-label="দৃশ্য ${page.num}: ${page.title}">
+      <section class="page page-left" aria-label="চিত্র, পৃষ্ঠা ${bn(left)}">
+        <p class="running-head">সেই চিঠি &nbsp; / &nbsp; ইলিয়াস ফারুকী</p>
+        <figure class="artwork"><img src="${page.img}" alt="${page.title}" width="1672" height="941" decoding="async"><figcaption><span class="scene-number">দৃশ্য ${page.num}</span>${page.title}</figcaption></figure>
+        <span class="folio">${bn(left)}</span>
+      </section>
+      <section class="page page-right" aria-label="গল্প, পৃষ্ঠা ${bn(left + 1)}">
+        <p class="running-head">চিত্রিত গল্পবই &nbsp; / &nbsp; ${page.num}</p>
+        <span class="scene-number">দৃশ্য ${page.num}</span><h2 class="scene-title">${page.title}</h2>
+        <div class="story-text">${page.paragraphs.map(p => `<p>${p}</p>`).join('')}</div>
+        <aside class="en-box" lang="en" ${showEnglish ? '' : 'hidden'}><strong>English summary</strong><p>${page.en}</p></aside>
+        <span class="folio">${bn(left + 1)}</span>
+      </section>
+    </article>`;
+    pageIndicator.textContent = mobileQuery.matches ? `পৃষ্ঠা ${bn(leaf)} / ${bn(lastLeaf - 1)}` : `পৃষ্ঠা ${bn(left)}–${bn(left + 1)} / ${bn(lastLeaf - 1)}`;
+  }
+  prevBtn.disabled = leaf === 0;
+  nextBtn.disabled = leaf === lastLeaf;
+  progressFill.style.width = `${leaf / lastLeaf * 100}%`;
+  document.getElementById('readingHint').textContent = mobileQuery.matches ? 'পাতা ওল্টাতে সোয়াইপ করুন অথবা তীরচিহ্ন চাপুন' : 'পাতা ওল্টাতে ← → ব্যবহার করুন';
+}
+
+function clearTurn() {
+  clearTimeout(turnTimer);
+  bookContainer.querySelector('.turning-leaf')?.remove();
+  bookContainer.querySelector('.page-shadow')?.remove();
+  bookContainer.classList.remove('is-turning');
+  turning = false;
+}
+
+function goTo(value, animate = true) {
+  const target = normalizedLeaf(value);
+  if (target === leaf || turning) return;
+  const forward = target > leaf;
+  const cover = leaf === 0 || leaf === lastLeaf;
+  const oldPage = bookContainer.querySelector(cover ? '.cover' : mobileQuery.matches ? (leaf % 2 ? '.page-left' : '.page-right') : (forward ? '.page-right' : '.page-left'));
+  const ghost = animate && !motionQuery.matches && oldPage ? oldPage.cloneNode(true) : null;
+  const restoreFocus = bookContainer.contains(document.activeElement);
+  leaf = target;
+  render();
+  history.replaceState(null, '', `#page-${leaf}`);
+  if (restoreFocus) bookContainer.focus({preventScroll:true});
+  if (ghost) {
+    turning = true;
+    bookContainer.classList.add('is-turning');
+    const shadow = document.createElement('div');
+    shadow.className = `page-shadow ${forward ? 'forward' : 'backward'}${cover ? ' cover-shadow' : ''}`;
+    shadow.setAttribute('aria-hidden', 'true');
+    const wrapper = document.createElement('div');
+    wrapper.className = `turning-leaf ${forward ? 'forward' : 'backward'}${cover ? ' cover-leaf' : ''}`;
+    wrapper.setAttribute('aria-hidden', 'true');
+    wrapper.inert = true;
+    wrapper.appendChild(ghost);
+    bookContainer.appendChild(shadow);
+    bookContainer.appendChild(wrapper);
+    wrapper.addEventListener('animationend', clearTurn, {once:true});
+    turnTimer = setTimeout(clearTurn, 950);
+  }
+}
+
+function turn(direction) {
+  if (mobileQuery.matches) return goTo(leaf + direction);
+  if (direction > 0) goTo(leaf === 0 ? 1 : leaf + 2);
+  else goTo(leaf === lastLeaf ? lastLeaf - 2 : leaf === 1 ? 0 : leaf - 2);
+}
+
+prevBtn.addEventListener('click', () => turn(-1));
+nextBtn.addEventListener('click', () => turn(1));
+bookContainer.addEventListener('click', e => {
+  const action = e.target.closest('[data-action]')?.dataset.action;
+  if (action === 'open') goTo(1);
+  if (action === 'restart') goTo(0);
+});
+toggleEnBtn.addEventListener('click', () => {
+  clearTurn();
+  showEnglish = !showEnglish;
+  toggleEnBtn.setAttribute('aria-pressed', String(showEnglish));
+  render();
+});
+document.getElementById('contentsList').innerHTML = `<li><button type="button" data-leaf="0"><span>—</span>প্রচ্ছদ</button></li>` + STORY_PAGES.map((p,i) => `<li><button type="button" data-leaf="${i * 2 + 1}"><span>${p.num}</span>${p.title}</button></li>`).join('');
+document.getElementById('contentsBtn').addEventListener('click', () => contentsDialog.showModal());
+document.getElementById('closeContentsBtn').addEventListener('click', () => contentsDialog.close());
+contentsDialog.addEventListener('click', e => {
+  const button = e.target.closest('[data-leaf]');
+  if (button) { contentsDialog.close(); clearTurn(); goTo(Number(button.dataset.leaf), false); }
+  else if (e.target === contentsDialog) {
+    const r = contentsDialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) contentsDialog.close();
+  }
+});
+document.addEventListener('keydown', e => {
+  if (contentsDialog.open || e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.target.isContentEditable) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); turn(1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); turn(-1); }
+  else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+  else if (e.key === 'End') { e.preventDefault(); goTo(lastLeaf); }
+});
+let touchStart;
+bookContainer.addEventListener('touchstart', e => {
+  touchStart = e.touches.length === 1 ? {x:e.touches[0].clientX, y:e.touches[0].clientY} : null;
+}, {passive:true});
+bookContainer.addEventListener('touchend', e => {
+  if (!touchStart) return;
+  const dx = e.changedTouches[0].clientX - touchStart.x;
+  const dy = e.changedTouches[0].clientY - touchStart.y;
+  touchStart = null;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) turn(dx < 0 ? 1 : -1);
+}, {passive:true});
+bookContainer.addEventListener('touchcancel', () => { touchStart = null; }, {passive:true});
+mobileQuery.addEventListener('change', () => { clearTurn(); leaf = normalizedLeaf(leaf); render(); });
+function readLocation() {
+  clearTurn();
+  const match = location.hash.match(/^#page-(\d+)$/);
+  leaf = normalizedLeaf(match ? Number(match[1]) : 0);
+  render();
+}
+window.addEventListener('hashchange', readLocation);
+readLocation();
+</script>
+</body>
+</html>
