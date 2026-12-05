@@ -465,6 +465,11 @@ a:hover {
   object-position: top center;
 }
 
+.picture-shelf .clip-frame,
+.picture-grid .clip-frame {
+  aspect-ratio: 3 / 4;
+}
+
 .thumbs {
   display: flex;
   flex-wrap: nowrap;
