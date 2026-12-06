@@ -53,9 +53,9 @@
       <ul class="entry-list">
         <li>
           <p class="kind">ছোটগল্প</p>
-          <h3><a href="lekha/short-story/1.html">সেই চিঠি</a></h3>
-          <p class="meta-row"><span><time datetime="2026-09-13">রবিবার ১৩.০৯.২৬</time></span><span class="meta-sep" aria-hidden="true">·</span><span>৮ মিনিট পাঠ</span></p>
-        <p class="excerpt">মাঘের শীতের খুব ভোরের ঘন কুয়াশার মতো আবছা দৃষ্টি নিয়ে আবছার আলী তার বিবাহের সময় উপহার পাওয়া ইস্পাতের আলমারির সামনে এসে দাঁড়ালেন…</p>
+          <h3><a href="lekha/short-story/15.html">সরগত গুণ্ডার রূপান্তর</a></h3>
+          <p class="meta-row"><span><time datetime="2026-10-21">বুধবার ২১.১০.২৬ সকাল ১১.০৮ মিনিট অফিস| ২৩.১০.২৬ রাত ১১.৩০ মিনিটে লেখা শেষ করি</time></span><span class="meta-sep" aria-hidden="true">·</span><span>৬ মিনিট পাঠ</span></p>
+        <p class="excerpt">প্রথম হেমন্তের রোদ| না তেমন তেজী, না প্রশমিত| তবুও রোদ বলে কথা| ওর চরিত্রের গরম ভাব কিছুটা হলেও থাকবে| অর্থাৎ হেমন্তের রোদ চরিত্র…</p>
           <p><a href="lekha/index.html">সব লেখা</a></p>
         </li>
       </ul>
@@ -125,10 +125,40 @@
     </section>
     </main>
     <footer class="site-footer">
-      <p>ইলিয়াস ফারুকী</p>
-      <p class="footer-note">ব্যক্তিগত সাহিত্য সংগ্রহ</p>
+      <div class="footer-copy">
+        <p>ইলিয়াস ফারুকী</p>
+        <p class="footer-note">ব্যক্তিগত সাহিত্য সংগ্রহ</p>
+      </div>
+      <p class="visit-count" id="visitCount" aria-live="polite"></p>
     </footer>
   </div>
 </div>
+<script>
+(function () {
+  var node = document.getElementById("visitCount");
+  if (!node) return;
+  var local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  var key = local ? "eliasfaruqui.com.preview" : "www.eliasfaruqui.com";
+  var digits = "০১২৩৪৫৬৭৮৯";
+  function bn(value) {
+    return String(value).replace(/\d/g, function (digit) { return digits[digit]; });
+  }
+  function badge() {
+    var img = document.createElement("img");
+    img.src = "https://hits.sh/" + key + ".svg?label=" + encodeURIComponent("দর্শন") + "&color=0d9488&labelColor=ddebf6&style=flat-square";
+    img.alt = "দর্শন";
+    img.height = 20;
+    node.replaceChildren(img);
+  }
+  fetch("https://hits.sh/" + key + ".json")
+    .then(function (response) { return response.json(); })
+    .then(function (data) {
+      var count = data.hits != null ? data.hits : data.value;
+      if (count == null) throw new Error("no count");
+      node.textContent = "দর্শন " + bn(count);
+    })
+    .catch(badge);
+})();
+</script>
 </body>
 </html>
