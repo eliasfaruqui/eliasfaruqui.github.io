@@ -516,6 +516,8 @@ a:hover {
 .site-footer {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
   gap: 0.4rem 1.2rem;
   margin-top: 2.4rem;
   padding: 1rem 0 0;
@@ -525,8 +527,22 @@ a:hover {
   font-weight: 400;
 }
 
-.site-footer p {
+.site-footer p,
+.footer-copy {
   margin: 0;
+}
+
+.visit-count {
+  margin-left: auto;
+  color: var(--navy);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.visit-count img {
+  display: block;
+  height: 1.25rem;
+  width: auto;
 }
 
 :focus-visible {
