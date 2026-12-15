@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F4F9FD">
+<title>সরগত গুণ্ডার রূপান্তর — ইলিয়াস ফারুকী | চিত্রিত গল্পবই</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap">
+<style>
+  :root { --ink:#0b2a4a; --navy:#2563eb; --teal:#0d9488; --aqua:#0891b2; --sky:#bae6fd; --frost:#b8d4ea; --paper:#f4f9fd; --panel:#ddebf6; --white:#ffffff; --accent:var(--teal); --muted:var(--navy); --line:var(--frost); }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); background:var(--paper); min-height:100svh; font-family:"Noto Sans Bengali","Nirmala UI","Noto Sans",sans-serif; font-weight:400; }
+  button, select { font:inherit; }
+  button { cursor:pointer; }
+  button:disabled { opacity:.3; cursor:default; }
+  button:focus-visible, a:focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
+  .toolbar { max-width:1280px; margin:auto; padding:22px 32px; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .brand { font-size:17px; font-weight:700; }
+  .brand small { display:block; margin-top:3px; color:var(--navy); font-size:11px; font-weight:400; letter-spacing:.05em; }
+  .tools { display:flex; gap:10px; }
+  .tool { border:1px solid var(--frost); border-radius:0; background:transparent; color:var(--navy); padding:8px 13px; font-size:13px; font-weight:600; min-height:40px; }
+  .tool:hover, .tool[aria-pressed="true"] { background:var(--sky); color:var(--teal); }
+  a.tool { text-decoration:none; display:inline-flex; align-items:center; }
+  main { width:min(1260px,100%); margin:5px auto 0; padding:0 32px; }
+  .book-stage { position:relative; perspective:2400px; perspective-origin:50% 42%; outline:none; touch-action:pan-y; }
+  .spread { position:relative; display:grid; grid-template-columns:1fr 1fr; align-items:stretch; background:var(--white); isolation:isolate; outline:1px solid var(--frost); transform-style:preserve-3d; box-shadow:0 0 0 1px #b8d4ea66, 0 6px 18px #0b2a4a18, 0 18px 42px #0b2a4a1f, 0 36px 64px -12px #0891b21a; }
+  .spread::after { content:""; position:absolute; top:0; bottom:0; left:50%; width:42px; transform:translateX(-50%); background:linear-gradient(90deg,transparent,#0891b214 28%,#0b2a4a1f 48%,#ffffffd9 52%,#0d948812 72%,transparent); pointer-events:none; z-index:2; }
+  .page { position:relative; min-width:0; min-height:700px; padding:34px 42px 48px; background-color:var(--white); }
+  .page-left { display:flex; flex-direction:column; background-color:var(--panel); box-shadow:inset -22px 0 28px -24px #0b2a4a22; }
+  .page-right { box-shadow:inset 22px 0 28px -24px #0b2a4a18; }
+  .running-head { color:var(--navy); font-size:10px; font-weight:400; letter-spacing:.13em; padding-bottom:15px; border-bottom:1px solid var(--frost); margin:0 0 30px; }
+  .page-left .running-head { text-align:left; }
+  .page-right .running-head { text-align:right; }
+  .artwork { margin:auto -18px; }
+  .artwork img { width:100%; height:auto; display:block; }
+  .artwork figcaption { margin:24px 18px 0; color:var(--navy); text-align:center; font-size:12px; font-weight:400; line-height:1.9; }
+  .scene-number { display:block; color:var(--navy); font-size:11px; font-weight:400; margin-bottom:8px; letter-spacing:.1em; }
+  .scene-title { font-weight:700; font-size:clamp(21px,2vw,29px); line-height:1.6; margin:0 0 25px; }
+  .story-text { font-size:clamp(16px,1.38vw,18px); line-height:1.7; }
+  .story-text p { margin:0 0 19px; }
+  .story-text p:first-child::first-letter { color:var(--teal); font-size:1.55em; font-weight:700; }
+  .folio { position:absolute; bottom:18px; left:40px; right:40px; text-align:center; color:var(--navy); font-size:12px; font-weight:400; }
+  .en-box { margin:25px 0 12px; padding-top:18px; border-top:1px solid var(--frost); font-size:14px; line-height:1.7; color:var(--navy); }
+  .en-box strong { font-size:10px; font-weight:400; letter-spacing:.12em; }
+  .en-box p { margin:10px 0 0; }
+  .en-box[hidden] { display:none; }
+  .closed-book { display:block; max-width:490px; margin:auto; background:var(--white); outline:1px solid var(--frost); border-left:13px solid var(--teal); box-shadow:0 0 0 1px #b8d4ea66, 4px 8px 22px #0b2a4a1c, 12px 24px 48px #0b2a4a22, 0 32px 56px -10px #0891b21a; }
+  .closed-book::after { display:none; }
+  .cover { min-height:660px; padding:38px 28px 32px; text-align:center; display:flex; flex-direction:column; align-items:center; background:var(--white); }
+  .cover-kicker { margin:0; font-size:11px; font-weight:400; letter-spacing:.15em; color:var(--navy); }
+  .cover h1 { font-size:62px; font-weight:700; line-height:1.5; margin:16px 0 0; }
+  .cover-author { margin:0 0 22px; font-size:18px; font-weight:400; color:var(--navy); }
+  .cover img { width:calc(100% + 25px); display:block; margin:auto 0; }
+  .cover.front-cover { min-height:0; padding:0; overflow:hidden; }
+  .front-cover img { width:100%; height:auto; margin:0; }
+  .front-cover .open-book { margin:18px 20px 22px; }
+  .cover-note { color:var(--navy); font-size:12px; font-weight:400; line-height:1.9; margin:22px 0; }
+  .open-book { padding:10px 25px; border:0; color:var(--white); background:var(--teal); font-size:14px; font-weight:600; min-height:44px; }
+  .open-book:hover { background:var(--navy); }
+  .back-cover { justify-content:center; gap:20px; }
+  .back-cover .end-mark { font-size:35px; color:var(--teal); }
+  .back-cover h2 { font-size:29px; font-weight:700; margin:0; }
+  .back-cover p { max-width:290px; font-size:15px; line-height:1.7; }
+  .back-cover a { color:var(--teal); font-size:13px; font-weight:600; text-decoration:none; text-underline-offset:5px; }
+  .back-cover a:hover { color:var(--navy); text-decoration:underline; }
+  .reader-nav { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:20px; padding:28px 0 12px; }
+  .nav-button { background:transparent; border:1px solid var(--frost); color:var(--navy); border-radius:50%; width:46px; height:46px; font-size:23px; }
+  .nav-button:hover:enabled { background:var(--sky); color:var(--teal); }
+  #prevBtn { justify-self:end; }
+  #nextBtn { justify-self:start; }
+  .position { min-width:160px; text-align:center; font-size:12px; font-weight:400; color:var(--navy); }
+  .position p { margin:0 0 10px; }
+  .progress-track { width:130px; height:2px; margin:auto; background:var(--frost); }
+  .progress-fill { height:100%; width:0; background:var(--teal); transition:width .35s; }
+  .reading-hint { text-align:center; font-size:11px; font-weight:400; line-height:1.9; color:var(--navy); margin:4px 0 24px; }
+  footer { padding:0 20px 24px; text-align:center; font-size:11px; font-weight:400; line-height:1.8; color:var(--navy); }
+  footer a { color:var(--teal); font-weight:600; text-decoration:none; text-underline-offset:3px; }
+  footer a:hover { color:var(--navy); text-decoration:underline; }
+  dialog { width:min(520px,calc(100% - 32px)); max-height:80svh; border:1px solid var(--frost); background:var(--white); color:var(--ink); padding:26px; }
+  dialog::backdrop { background:#0b2a4a66; }
+  .contents-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+  .contents-head h2 { margin:0; font-size:25px; font-weight:700; }
+  .contents-list { list-style:none; margin:0; padding:0; }
+  .contents-list button { width:100%; display:flex; gap:15px; text-align:left; align-items:baseline; padding:13px 0; background:none; border:0; border-bottom:1px solid var(--frost); color:var(--ink); font-size:15px; font-weight:600; }
+  .contents-list button:hover { color:var(--teal); background:var(--sky); }
+  .contents-list span { color:var(--navy); min-width:22px; font-size:12px; font-weight:400; }
+  .turning-leaf { position:absolute; top:0; bottom:0; width:50%; z-index:12; pointer-events:none; transform-style:preserve-3d; backface-visibility:hidden; overflow:hidden; will-change:transform; }
+  .turning-leaf.forward { right:0; transform-origin:left center; animation:turn-forward .88s cubic-bezier(.18,.7,.16,1) both; }
+  .turning-leaf.backward { left:0; transform-origin:right center; animation:turn-backward .88s cubic-bezier(.18,.7,.16,1) both; }
+  .turning-leaf .page { min-height:100%; height:100%; }
+  .turning-leaf::before { content:""; position:absolute; inset:0; z-index:4; pointer-events:none; mix-blend-mode:multiply; }
+  .turning-leaf.forward::before { background:linear-gradient(90deg,#0b2a4a00 0%,#0b2a4a14 38%,#ffffffb3 51%,#0d948824 68%,#0b2a4a40 100%); animation:fold-light .88s ease both; }
+  .turning-leaf.backward::before { background:linear-gradient(270deg,#0b2a4a00 0%,#0b2a4a14 38%,#ffffffb3 51%,#0d948824 68%,#0b2a4a40 100%); animation:fold-light .88s ease both; }
+  .turning-leaf.cover-leaf { width:100%; max-width:490px; left:50%; right:auto; margin-left:-245px; background:var(--white); transform-origin:left center; }
+  .turning-leaf.cover-leaf.backward { transform-origin:right center; }
+  .page-shadow { position:absolute; top:0; bottom:0; width:50%; z-index:11; pointer-events:none; }
+  .page-shadow.forward { left:0; background:linear-gradient(90deg,transparent 10%,#0b2a4a2e 100%); animation:cast-shadow .88s ease both; }
+  .page-shadow.backward { right:0; background:linear-gradient(270deg,transparent 10%,#0b2a4a2e 100%); animation:cast-shadow .88s ease both; }
+  .page-shadow.cover-shadow { left:50%; width:min(490px,100%); margin-left:-245px; background:linear-gradient(90deg,transparent 20%,#0b2a4a26 100%); }
+  .book-stage.is-turning .spread:not(.turning-leaf) { animation:page-settle .88s ease both; }
+  @keyframes turn-forward {
+    0% { transform:rotateY(0) translateZ(0); box-shadow:0 0 0 #0b2a4a00; }
+    32% { transform:rotateY(-58deg) translateZ(28px); box-shadow:-18px 10px 40px #0b2a4a33; }
+    100% { transform:rotateY(-178deg) translateZ(0); box-shadow:0 0 0 #0b2a4a00; }
+  }
+  @keyframes turn-backward {
+    0% { transform:rotateY(0) translateZ(0); box-shadow:0 0 0 #0b2a4a00; }
+    32% { transform:rotateY(58deg) translateZ(28px); box-shadow:18px 10px 40px #0b2a4a33; }
+    100% { transform:rotateY(178deg) translateZ(0); box-shadow:0 0 0 #0b2a4a00; }
+  }
+  @keyframes fold-light { 0% { opacity:.12; } 36% { opacity:.95; } 100% { opacity:.18; } }
+  @keyframes cast-shadow { 0% { opacity:0; } 30% { opacity:.85; } 100% { opacity:0; } }
+  @keyframes page-settle { 0% { opacity:.78; } 100% { opacity:1; } }
+  @media (min-width:761px) and (max-width:1050px) { .page { padding:28px 30px 48px; } .story-text { font-size:16px; } }
+  @media (max-width:760px) {
+    .toolbar { padding:18px 18px 22px; gap:8px; } .brand { font-size:15px; } .brand small { font-size:9px; }
+    .tools { gap:6px; } .tool { padding:7px 10px; font-size:11px; }
+    main { padding:0 17px; max-width:560px; }
+    .spread { display:block; } .spread::after { display:none; }
+    .page { min-height:620px; padding:25px 27px 48px; }
+    .page-left { background-color:var(--white); }
+    .spread[data-face="art"] .page-right, .spread[data-face="text"] .page-left { display:none; }
+    .spread[data-face="art"] .page-left { display:flex; }
+    .artwork { margin:auto -12px; } .artwork figcaption { margin:24px 15px; font-size:13px; }
+    .scene-title { font-size:25px; } .story-text { font-size:17px; line-height:1.7; }
+    .cover { min-height:600px; padding:30px 20px; } .cover h1 { font-size:54px; }
+    .closed-book { max-width:420px; } .reader-nav { padding-top:25px; gap:10px; }
+    .turning-leaf { width:100%; }
+    .turning-leaf.cover-leaf, .page-shadow.cover-shadow { max-width:100%; left:0; margin:0; }
+    .page-shadow.forward, .page-shadow.backward { width:100%; left:0; right:0; }
+  }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+</style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">সরগত গুণ্ডার রূপান্তর<small>কালি ও জলরঙে একটি গল্প</small></div>
+    <div class="tools">
+      <a class="tool" href="../../index.html">প্রচ্ছদ</a>
+      <a class="tool" href="../../chitra/index.html">চিত্রিত</a>
+      <button class="tool" id="contentsBtn" type="button" aria-haspopup="dialog">সূচিপত্র</button>
+      <button class="tool" id="toggleEnBtn" type="button" aria-pressed="false">EN সারাংশ</button>
+    </div>
+  </header>
+  <main>
+    <div id="bookContainer" class="book-stage" tabindex="-1" aria-label="সরগত গুণ্ডার রূপান্তর গল্পবই"></div>
+    <nav class="reader-nav" aria-label="বইয়ের পৃষ্ঠা পরিবর্তন">
+      <button class="nav-button" id="prevBtn" type="button" aria-label="আগের পৃষ্ঠা" title="আগের পৃষ্ঠা (←)">←</button>
+      <div class="position"><p id="pageIndicator" role="status" aria-live="polite" aria-atomic="true">প্রচ্ছদ</p><div class="progress-track" aria-hidden="true"><div id="progressFill" class="progress-fill"></div></div></div>
+      <button class="nav-button" id="nextBtn" type="button" aria-label="পরের পৃষ্ঠা" title="পরের পৃষ্ঠা (→)">→</button>
+    </nav>
+    <p class="reading-hint" id="readingHint">পাতা ওল্টাতে ← → ব্যবহার করুন</p>
+  </main>
+  <footer>ইলিয়াস ফারুকী এর <a href="https://www.eliasfaruqui.com/lekha/short-story/15.html" target="_blank" rel="noopener">মূল গল্প</a> অবলম্বনে · মূল গল্প অবলম্বনে বিস্তৃত চিত্রিত অভিযোজন</footer>
+  <dialog id="contentsDialog" aria-labelledby="contentsTitle">
+    <div class="contents-head"><h2 id="contentsTitle">সূচিপত্র</h2><button class="tool" id="closeContentsBtn" type="button" aria-label="সূচিপত্র বন্ধ করুন">✕</button></div>
+    <ol class="contents-list" id="contentsList"></ol>
+  </dialog>
+  <noscript><p style="text-align:center">গল্পবইটি পড়তে JavaScript চালু করুন। <a href="https://www.eliasfaruqui.com/lekha/short-story/15.html">মূল গল্প পড়ুন</a>।</p></noscript>
+<script>
+const BOOK = {"title": "সরগত গুণ্ডার রূপান্তর", "author": "ইলিয়াস ফারুকী", "sourceUrl": "https://www.eliasfaruqui.com/lekha/short-story/15.html", "language": "bn", "adaptationLabel": "মূল গল্প অবলম্বনে বিস্তৃত চিত্রিত অভিযোজন", "tagline": "কালি ও জলরঙে একটি গল্প", "enableEnglishSummaries": false, "coverAlt": "সরগত গুণ্ডার রূপান্তর — ইলিয়াস ফারুকী; পুরোনো প্রেক্ষাগৃহের পথে দাগঢাকা দাড়ির মানুষ ও তার কন্যা।", "cover": {"image": "story_panels/cover.png", "alt": "সরগত গুণ্ডার রূপান্তর — ইলিয়াস ফারুকী; পুরোনো প্রেক্ষাগৃহের পথে দাগঢাকা দাড়ির মানুষ ও তার কন্যা।", "width": 1086, "height": 1448}, "pages": [{"title": "হেমন্তের আগন্তুক", "image": "story_panels/panel_01.png", "alt": "হেমন্তের শহরে গেরুয়া ফতুয়া ও নীল লুঙ্গি পরা দাড়িওয়ালা মানুষ এবং সবুজ পাড়ের শাড়ি পরা তরুণী পাশাপাশি হাঁটছেন।", "paragraphs": ["হেমন্ত সবে শুরু হয়েছে। রোদের তেজ কমে এলেও তার উষ্ণতা তখনও ফুরোয়নি। ঋতু বদলের স্বস্তি নিয়ে ছোট শহরের মানুষ অপেক্ষা করছিল আসল শীতের। এমন সময় শহরে দেখা গেল এক অপরিচিত মধ্যবয়স্ক মানুষকে। সঙ্গে প্রায় কুড়ি বছরের একটি মেয়ে।", "লোকটির কাঁচাপাকা দাড়ির আড়ালে গালের গভীর পুরোনো কাটা দাগ ঢাকা পড়ে আছে। গায়ের রং কালো; শরীর গাট্টাগোট্টা, যদিও বয়সের ভারে একটু নুয়ে এসেছে। তার পাশে মেয়েটির ফর্সা চেহারা আর সুন্দর গড়ন সহজেই চোখে পড়ে। দুজনের এই অমিল ছোট শহরের কৌতূহল বাড়িয়ে দিল।"], "num": "১", "width": 1672, "height": 941}, {"title": "মেয়ের পরিচয়", "image": "story_panels/panel_02.png", "alt": "পথচারীর প্রশ্নের মুখে দুই হাতে বই ধরে বাবার পাশে দৃঢ় ভঙ্গিতে দাঁড়িয়ে আছেন তরুণী; পাশে নীরব বাবা।", "paragraphs": ["আগন্তুকদের দিকে তাকিয়ে থাকাই যথেষ্ট হলো না। কয়েকজন সরাসরি সন্দেহ জানাতে লাগল—এ মানুষটি সত্যিই মেয়েটির বাবা কি না। রঙের এত তফাত দেখে তাদের মনে প্রশ্ন জেগেছিল।", "মেয়েটি এসব প্রশ্নে বিরক্ত হয়ে নিজেই বাবার পরিচয় নিশ্চিত করে দিচ্ছিল। সঙ্গে থাকা মানুষটিই তার পিতা।", "এই পিতা ও কন্যার শহরে আসার প্রায় কুড়ি বছর আগের ঘটনায় এবার ফিরে যেতে হয়। মানুষটির অতীত এবং শহরের এক সিনেমা হলের ভিড়ের মধ্যে লুকিয়ে আছে সেই সময়ের কাহিনি।"], "num": "২", "width": 1672, "height": 941}, {"title": "কুড়ি বছর আগে", "image": "story_panels/panel_03.png", "alt": "রেললাইনের পাশের পুরোনো প্রেক্ষাগৃহে সিনেমা দেখতে আসছেন গ্রামের দর্শকেরা।", "paragraphs": ["তখন ছায়াবানী প্রেক্ষাগৃহে চলছে রূপকথার ছবি রূপবান। কাফকার রূপান্তর লেখার অনেক পরে, কিন্তু বর্তমান সময় থেকে প্রায় অর্ধশতাব্দী আগের সেই ঘটনা। ছবির কথা মুখে মুখে ছড়িয়ে পড়েছিল। শহরের উত্তেজনা পৌঁছে গিয়েছিল গ্রামের আলপথেও। মানুষ দল বেঁধে আসত রূপবান দেখতে।", "ছায়াবানী ছিল রেলপথের পাশে। গ্রামের দর্শকেরা হলের কাছে এসে ট্রেনের চেইন টেনে সেটিকে থামিয়ে দিত। বারবার এই ঝামেলায় বিরক্ত হয়ে চালক একসময় নিজেই সেখানে গতি কমিয়ে দিতেন, যাতে দর্শকেরা নামতে পারে।", "তবু নামার তাড়াহুড়োয় অনেকে আহত হতো। সেই ভিড় আবার ছুটত টিকিটের জানালায়। আগে টিকিট পাওয়ার প্রতিযোগিতায় ধাক্কাধাক্কি আর হুড়োহুড়ির শেষ ছিল না। এই ছবির জনপ্রিয়তাই শহরের কয়েকজন মানুষের জীবিকার মোড় ঘুরিয়ে দিতে যাচ্ছিল।"], "num": "৩", "width": 1672, "height": 941}, {"title": "সরগতের শক্তি", "image": "story_panels/panel_04.png", "alt": "গালে পুরোনো দাগওয়ালা পেশিবহুল তরুণ কর্মস্থলের বাইরে দাঁড়িয়ে; দুই ব্যক্তি মুখ ফিরিয়ে চলে যাচ্ছেন।", "paragraphs": ["সেই শহরেই থাকত সরগত। উচ্চতা পাঁচ ফুট চার ইঞ্চি, গায়ের রং গাঢ় কালো। শরীরের পাকানো পেশি আর চওড়া কাঁধে শক্তির পরিচয় স্পষ্ট। গালে গভীর পুরোনো কাটা দাগ। লুঙ্গি আর ফতুয়া পরা এই মানুষটিকে সবাই চিনত সরগত গুণ্ডা নামে।", "জন্মের পরে তার আলাদা কোনো নাম রাখা হয়নি। গায়ের রঙের জন্য বাবা-মা তাকে কালে খাঁ বলে ডাকতেন। হাঁটতে শেখার পর তার দুরন্তপনা দেখে একদিন এলাকার চেয়ারম্যান বলেছিলেন, ওকে সরগত বলাই মানায়। চেয়ারম্যানের দেওয়া নামটিই শেষ পর্যন্ত থেকে গেল।", "কিন্তু শরীরের রং আর গড়ন তার জন্য কাজ পাওয়ার পথ কঠিন করে তুলেছিল। অনেকে তাকে কাজেই নিতে চাইত না। কেউ নিলেও সহকর্মীরা আপত্তি করত। সরগত বুঝল, অন্যদের মতো জীবিকা তার হচ্ছে না। নিজের শক্তিকে কাজে লাগিয়ে সে ভাড়ায় মারধর, হাত-পা ভাঙা এবং আরও বিপজ্জনক কাজের পথে নামল।"], "num": "৪", "width": 1672, "height": 941}, {"title": "টিকিটের জানালা", "image": "story_panels/panel_05.png", "alt": "প্রেক্ষাগৃহের টিকিটের জানালায় টাকা দিচ্ছেন সরগত; পেছনের ভিড় ভয়ে সরে গেছে।", "paragraphs": ["রূপবানের প্রথম দিনের বেলা তিনটার প্রদর্শনীর টিকিট ছাড়া হচ্ছিল। ছোট জানালার সামনে ভয়ানক ভিড়। টিকিটের জন্য হাতাহাতি হচ্ছে, কারও জামাও ছিঁড়ে যাচ্ছে। সেই পথ দিয়ে যেতে যেতে সরগত থামল। কিছুক্ষণ দেখে তার মনে হলো, এখানে জায়গা করে নিতে পারলেই লাভ; আর জায়গা করে নেওয়ার শক্তি তার আছে।", "সে গর্জে উঠে সবাইকে সরতে বলল। শহরের লোকজন নাম শুনেই ভয়ে জায়গা ছেড়ে দিল। গ্রামের কয়েকজন তাকে চিনত না। সরগত দুজনকে দুহাতে তুলে দূরে ছুড়ে দিল, সঙ্গে চলল গালাগাল। বাকিরাও আর সামনে থাকার সাহস করল না।", "জানালায় পৌঁছে সে দ্বিতীয় ও তৃতীয় শ্রেণির সব টিকিট কিনে নিল। এতক্ষণ যারা টিকিটের জন্য লড়ছিল, তাদের কাছে সেই টিকিটই এবার বিক্রি হবে সরগতের নির্ধারিত বেশি দামে।"], "num": "৫", "width": 1672, "height": 941}, {"title": "লাভের নতুন পথ", "image": "story_panels/panel_06.png", "alt": "প্রেক্ষাগৃহের সামনে সরগতের হাতে টিকিটের স্তূপ; এক দর্শকের সঙ্গে টিকিটের লেনদেন, পাশে দুই সহযোগী।", "paragraphs": ["সেদিন টিকিট বেচে যথেষ্ট মুনাফা হলো। টাকা গুনতে গুনতে বাড়ি ফেরার পথে সরগত বুঝল, এ কাজের আয় ভালো। ভাড়ায় গুণ্ডামি করার মতো বিপদও তুলনায় কম। প্রথম দিনের লাভ তার লোভ আরও বাড়িয়ে দিল।", "মনে মনে ঠিক করল, আর কোনো প্রদর্শনী বাদ দেবে না। প্রতিটি শোতেই সে থাকবে। এভাবেই সিনেমার টিকিট কালোবাজারি তার নিয়মিত পেশা হয়ে উঠল।", "তার শিষ্যরাও ওস্তাদের পথ ধরল। মারামারির পুরোনো কাজ ছেড়ে তারা টিকিটের ব্যবসায় নামল। শহরে গুণ্ডামির দাপট কিছুটা কমে যেন শান্তি এল। কিন্তু কম আয়ের সিনেমাপ্রেমীদের জন্য তা সুখবর হলো না—টিকিট কিনতে এখন বাড়তি দাম গুনতে হচ্ছিল।"], "num": "৬", "width": 1672, "height": 941}, {"title": "হলগুলোর দখল", "image": "story_panels/panel_07.png", "alt": "প্রেক্ষাগৃহের উঠানে সহযোগীদের নির্দেশ দিচ্ছেন সরগত; পেছনে মুদ্রা গুনছেন সাধারণ দর্শক।", "paragraphs": ["ক্রমে শহরের সব প্রেক্ষাগৃহের টিকিটের ওপর সরগতের দখল প্রতিষ্ঠিত হলো। সব হল নিজে সামলানোর বদলে সে শিষ্যদের মধ্যে কাজ ভাগ করে দিল। ছায়াবানী রাখল নিজের হাতে; চিত্রলেখা আর কোহিনূরের দায়িত্ব দিল অন্যদের।", "মাঝেমধ্যে অন্য হলগুলোতে গিয়ে তদারকিও করত। তার শক্তি এখন আর শুধু কাউকে মারধর করার কাজে লাগছে না; সেই শক্তির ভয়েই প্রেক্ষাগৃহগুলোতে তার একচেটিয়া কর্তৃত্ব চলছে। লাভের এই ব্যবস্থায় সাধারণ দর্শকের আনন্দ পাওয়ার পথ আরও ব্যয়বহুল হয়ে উঠল।"], "num": "৭", "width": 1672, "height": 941}, {"title": "সমীহের বদল", "image": "story_panels/panel_08.png", "alt": "পরিচিত একজন সরগতের কাঁধে হাত রেখে কথা বলছেন; সরগতের মুখে অস্বস্তি।", "paragraphs": ["আয় বাড়লেও সরগতের মনের সব অস্বস্তি দূর হয়নি। আগে যারা দূর থেকে ভয়মাখা সমীহ দেখাত, এখন তারাই সহজভাবে কথা বলে। কেউ কেউ কথা বলতে বলতে তার শরীরেও হাত রাখে। সরগতের মনে হয়, গুণ্ডামি ছেড়ে তার আগের মর্যাদা বুঝি কমে গেছে—নিজেদের সমাজেও, সাধারণ মানুষের চোখেও।", "তবু দুই পেশার লাভ আর বিপদ মিলিয়ে দেখলে টিকিট কালোবাজারিই তার পছন্দ হয়। পুরোনো কাজের ঝুঁকির বদলে হলগুলোর কর্তৃত্ব এবং বেশি আয় অনেক সুবিধার।", "এখানেও পুলিশের ঝামেলা একেবারে ছিল না, তা নয়। কিন্তু সেসব সামাল দিতে তার বিশেষ বেগ পেতে হতো না। হারিয়ে যাওয়া ভয়ের মর্যাদা নিয়ে মন খারাপ হলেও লাভের হিসাব তাকে নতুন পেশাতেই ধরে রাখল।"], "num": "৮", "width": 1672, "height": 941}, {"title": "নতুন সঙ্গ", "image": "story_panels/panel_09.png", "alt": "মৃদু আলোয় বিত্তবান দুই ব্যক্তির সঙ্গে টেবিলে বসে আছেন সরগত; টেবিলে বোতল ও ছোট গ্লাস।", "paragraphs": ["অর্থ বাড়ার সঙ্গে সরগতের মেলামেশা আর পানীয়ের অভ্যাসও বদলে গেল। আগে রাত নামলেই পালবাজারের বাংলা মদের জন্য তার অস্থিরতা শুরু হতো। এখন তার টেবিলে আসে ব্ল্যাক লেবেল, রেড লেবেল; কখনও ভদকাও।", "এখন আর সে একা পান করে না। শহরের অভিজাতদের কয়েকজন তার টেবিলের সঙ্গী। গুণ্ডার পুরোনো ভয় কিছুটা কমে গেলেও নতুন অর্থের জোরে অন্য পরিসরে সমীহ আদায় করছে সে। রূপবানের টিকিট থেকে শুরু হওয়া ব্যবসা তাকে এমন সঙ্গ আর জীবনযাপনের কাছে পৌঁছে দিয়েছে, যা আগে তার নাগালের বাইরে ছিল।"], "num": "৯", "width": 1672, "height": 941}, {"title": "অভিজাত স্বপ্ন", "image": "story_panels/panel_10.png", "alt": "অভিজাত বাড়ির লোহার ফটকের বাইরে দাঁড়িয়ে চিন্তিত চোখে বাড়ির দিকে তাকিয়ে আছেন সরগত।", "paragraphs": ["রূপবান সরগতের ভাগ্য বদলে দিয়েছিল। টিকিট বেচতে বেচতে ছবিটাও তার কয়েকবার দেখা হয়ে গেল। পর্দার রূপবানের কোলে দোল খাওয়ার আকাঙ্ক্ষাও তার মনে জাগত। সেই সঙ্গে জন্ম নিল আরও বড় স্বপ্ন।", "কোলাহপুরি নাগরা, শেরওয়ানি আর পাগড়ি পরে নিজেকে চৌধুরী বাড়ির জামাই হিসেবে ভাবতে ভালো লাগত তার। শহরের অভিজাত এলাকায় একটি বাড়ি করার ইচ্ছাও হলো। অনেক টাকা আর নতুন সঙ্গ তাকে এসব কল্পনার সাহস দিচ্ছিল।", "কিন্তু অতীত ছেড়ে আসা এত সহজ ছিল না। গুণ্ডামির সময় শহরের নামী কয়েকজনের গোপন কাজ সে করে দিয়েছিল। সেই সম্পর্কগুলো এখনও তাকে ছাড়েনি। নতুন জীবিকার স্বস্তির মধ্যেই পুরোনো কাজের দাবি আবার সামনে এসে দাঁড়াল।"], "num": "১০", "width": 1672, "height": 941}, {"title": "চৌধুরীর চাপ", "image": "story_panels/panel_11.png", "alt": "রাতের মৃদু আলোয় চৌধুরীর সামনে দাঁড়িয়ে সরগত; টেবিলের ফাইলের দিকে আঙুল তুলেছেন চৌধুরী।", "paragraphs": ["চৌধুরী সাহেব সরগতকে আবার একটি কাজ করে দিতে চাপ দিতে লাগলেন। বিনিময়ে অনেক অর্থ দেওয়ার প্রলোভন ছিল। কিন্তু সরগত এখন কম ঝুঁকির ভালো আয় ছেড়ে পুরোনো বিপদে ফিরতে চাইছিল না।", "না বলতে গিয়েই সে বুঝল, তার অতীত অন্যের হাতে বাঁধা। চৌধুরীর আগেও বেশ কিছু গোপন কাজ করেছে সে। এবার রাজি না হলে আগের অপরাধের প্রমাণসহ তাকে পুলিশের হাতে তুলে দেওয়ার হুমকি দিলেন চৌধুরী। অর্থের প্রলোভনের চেয়েও সেই হুমকি বেশি কঠিন হয়ে দাঁড়াল।", "কাজটি ছিল রাতের অন্ধকারে এক নবজাতককে ডাকাতিয়া নদীতে ফেলে দেওয়া। শিশুটির জন্মকে চৌধুরী নিজের বংশের কলঙ্ক হিসেবে দেখছিলেন; সেই চিহ্ন মুছে ফেলতে চান তিনি। নিজের স্বস্তির নতুন জীবিকা আঁকড়ে থাকতে চেয়েও সরগত এই চাপ এড়াতে পারল না।"], "num": "১১", "width": 1672, "height": 941}, {"title": "অন্তর্ধান", "image": "story_panels/panel_12.png", "alt": "ভোরের কুয়াশায় রেললাইনের পাশের প্রেক্ষাগৃহ ও বন্ধ টিকিটঘর; সামনের পথ জনশূন্য।", "paragraphs": ["চৌধুরীর হুমকির মুখে কাজটি নিজের হাতে নিতে হলো সরগতকে। কম বিপদের জীবিকা, বাড়তি আয় আর অভিজাত জীবনের স্বপ্ন নিয়ে যে মানুষটি দিন কাটাচ্ছিল, তাকে আবার টেনে নিল পুরোনো সম্পর্কের দাবি।", "সে কাজ হাতে নিয়েছিল ঠিকই। কিন্তু সেদিনের পর শহরের কোথাও আর তাকে দেখা যায়নি।"], "num": "১২", "width": 1672, "height": 941}]};
+const STORY_PAGES = BOOK.pages;
+const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+
+// Each scene has two physical pages: illustration, then prose.
+// Wide screens turn both together; narrow screens turn one at a time.
+const mobileQuery = window.matchMedia('(max-width: 760px)');
+const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+const lastLeaf = STORY_PAGES.length * 2 + 1;
+const bookContainer = document.getElementById('bookContainer');
+const pageIndicator = document.getElementById('pageIndicator');
+const progressFill = document.getElementById('progressFill');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const toggleEnBtn = document.getElementById('toggleEnBtn');
+const contentsDialog = document.getElementById('contentsDialog');
+toggleEnBtn.hidden = !BOOK.enableEnglishSummaries;
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+let leaf = 0;
+let showEnglish = false;
+let turning = false;
+let turnTimer;
+
+function normalizedLeaf(value) {
+  const bounded = Math.max(0, Math.min(lastLeaf, value));
+  return !mobileQuery.matches && bounded > 0 && bounded < lastLeaf && bounded % 2 === 0 ? bounded - 1 : bounded;
+}
+
+function render() {
+  if (leaf === 0) {
+    bookContainer.innerHTML = `<section class="spread closed-book" aria-label="প্রচ্ছদ"><div class="cover front-cover">
+      <img src="${esc(BOOK.cover.image)}" alt="${esc(BOOK.cover.alt)}" width="${BOOK.cover.width}" height="${BOOK.cover.height}" fetchpriority="high">
+      <button class="open-book" type="button" data-action="open">বইটি খুলুন &nbsp; →</button>
+    </div></section>`;
+    pageIndicator.textContent = 'প্রচ্ছদ';
+  } else if (leaf === lastLeaf) {
+    bookContainer.innerHTML = `<section class="spread closed-book" aria-label="শেষ প্রচ্ছদ"><div class="cover back-cover">
+      <span class="end-mark" aria-hidden="true">❧</span><h2>সমাপ্ত</h2>
+      <p>${esc(BOOK.title)}<br>${esc(BOOK.author)}</p><p class="cover-note">${esc(BOOK.adaptationLabel)}${BOOK.enableEnglishSummaries ? '<br>ইংরেজি অংশে প্রতিটি দৃশ্যের সারাংশ দেওয়া হয়েছে।' : ''}</p>
+      <a href="${esc(BOOK.sourceUrl)}" target="_blank" rel="noopener">সম্পূর্ণ মূল গল্প পড়ুন ↗</a>
+      <button class="open-book" type="button" data-action="restart">আবার পড়ুন &nbsp; ↺</button>
+    </div></section>`;
+    pageIndicator.textContent = 'শেষ প্রচ্ছদ';
+  } else {
+    const idx = Math.floor((leaf - 1) / 2);
+    const page = STORY_PAGES[idx];
+    const left = idx * 2 + 1;
+    const face = leaf % 2 ? 'art' : 'text';
+    bookContainer.innerHTML = `<article class="spread" data-face="${face}" aria-label="দৃশ্য ${page.num}: ${esc(page.title)}">
+      <section class="page page-left" aria-label="চিত্র, পৃষ্ঠা ${bn(left)}">
+        <p class="running-head">${esc(BOOK.title)} &nbsp; / &nbsp; ${esc(BOOK.author)}</p>
+        <figure class="artwork"><img src="${esc(page.image)}" alt="${esc(page.alt)}" width="${page.width}" height="${page.height}" decoding="async"><figcaption><span class="scene-number">দৃশ্য ${page.num}</span>${esc(page.title)}</figcaption></figure>
+        <span class="folio">${bn(left)}</span>
+      </section>
+      <section class="page page-right" aria-label="গল্প, পৃষ্ঠা ${bn(left + 1)}">
+        <p class="running-head">চিত্রিত গল্পবই &nbsp; / &nbsp; ${page.num}</p>
+        <span class="scene-number">দৃশ্য ${page.num}</span><h2 class="scene-title">${esc(page.title)}</h2>
+        <div class="story-text">${page.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+        ${BOOK.enableEnglishSummaries ? `<aside class="en-box" lang="en" ${showEnglish ? '' : 'hidden'}><strong>English summary</strong><p>${esc(page.summary)}</p></aside>` : ''}
+        <span class="folio">${bn(left + 1)}</span>
+      </section>
+    </article>`;
+    pageIndicator.textContent = mobileQuery.matches ? `পৃষ্ঠা ${bn(leaf)} / ${bn(lastLeaf - 1)}` : `পৃষ্ঠা ${bn(left)}–${bn(left + 1)} / ${bn(lastLeaf - 1)}`;
+  }
+  prevBtn.disabled = leaf === 0;
+  nextBtn.disabled = leaf === lastLeaf;
+  progressFill.style.width = `${leaf / lastLeaf * 100}%`;
+  document.getElementById('readingHint').textContent = mobileQuery.matches ? 'পাতা ওল্টাতে সোয়াইপ করুন অথবা তীরচিহ্ন চাপুন' : 'পাতা ওল্টাতে ← → ব্যবহার করুন';
+}
+
+function clearTurn() {
+  clearTimeout(turnTimer);
+  bookContainer.querySelector('.turning-leaf')?.remove();
+  bookContainer.querySelector('.page-shadow')?.remove();
+  bookContainer.classList.remove('is-turning');
+  turning = false;
+}
+
+function goTo(value, animate = true) {
+  const target = normalizedLeaf(value);
+  if (target === leaf || turning) return;
+  const forward = target > leaf;
+  const cover = leaf === 0 || leaf === lastLeaf;
+  const oldPage = bookContainer.querySelector(cover ? '.cover' : mobileQuery.matches ? (leaf % 2 ? '.page-left' : '.page-right') : (forward ? '.page-right' : '.page-left'));
+  const ghost = animate && !motionQuery.matches && oldPage ? oldPage.cloneNode(true) : null;
+  const restoreFocus = bookContainer.contains(document.activeElement);
+  leaf = target;
+  render();
+  history.replaceState(null, '', `#page-${leaf}`);
+  if (restoreFocus) bookContainer.focus({preventScroll:true});
+  if (ghost) {
+    turning = true;
+    bookContainer.classList.add('is-turning');
+    const shadow = document.createElement('div');
+    shadow.className = `page-shadow ${forward ? 'forward' : 'backward'}${cover ? ' cover-shadow' : ''}`;
+    shadow.setAttribute('aria-hidden', 'true');
+    const wrapper = document.createElement('div');
+    wrapper.className = `turning-leaf ${forward ? 'forward' : 'backward'}${cover ? ' cover-leaf' : ''}`;
+    wrapper.setAttribute('aria-hidden', 'true');
+    wrapper.inert = true;
+    wrapper.appendChild(ghost);
+    bookContainer.appendChild(shadow);
+    bookContainer.appendChild(wrapper);
+    wrapper.addEventListener('animationend', clearTurn, {once:true});
+    turnTimer = setTimeout(clearTurn, 950);
+  }
+}
+
+function turn(direction) {
+  if (mobileQuery.matches) return goTo(leaf + direction);
+  if (direction > 0) goTo(leaf === 0 ? 1 : leaf + 2);
+  else goTo(leaf === lastLeaf ? lastLeaf - 2 : leaf === 1 ? 0 : leaf - 2);
+}
+
+prevBtn.addEventListener('click', () => turn(-1));
+nextBtn.addEventListener('click', () => turn(1));
+bookContainer.addEventListener('click', e => {
+  const action = e.target.closest('[data-action]')?.dataset.action;
+  if (action === 'open') goTo(1);
+  if (action === 'restart') goTo(0);
+});
+toggleEnBtn.addEventListener('click', () => {
+  if (!BOOK.enableEnglishSummaries) return;
+  clearTurn();
+  showEnglish = !showEnglish;
+  toggleEnBtn.setAttribute('aria-pressed', String(showEnglish));
+  render();
+});
+document.getElementById('contentsList').innerHTML = `<li><button type="button" data-leaf="0"><span>—</span>প্রচ্ছদ</button></li>` + STORY_PAGES.map((p,i) => `<li><button type="button" data-leaf="${i * 2 + 1}"><span>${p.num}</span>${esc(p.title)}</button></li>`).join('');
+document.getElementById('contentsBtn').addEventListener('click', () => contentsDialog.showModal());
+document.getElementById('closeContentsBtn').addEventListener('click', () => contentsDialog.close());
+contentsDialog.addEventListener('click', e => {
+  const button = e.target.closest('[data-leaf]');
+  if (button) { contentsDialog.close(); clearTurn(); goTo(Number(button.dataset.leaf), false); }
+  else if (e.target === contentsDialog) {
+    const r = contentsDialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) contentsDialog.close();
+  }
+});
+document.addEventListener('keydown', e => {
+  if (contentsDialog.open || e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.target.isContentEditable) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); turn(1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); turn(-1); }
+  else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+  else if (e.key === 'End') { e.preventDefault(); goTo(lastLeaf); }
+});
+let touchStart;
+bookContainer.addEventListener('touchstart', e => {
+  touchStart = e.touches.length === 1 ? {x:e.touches[0].clientX, y:e.touches[0].clientY} : null;
+}, {passive:true});
+bookContainer.addEventListener('touchend', e => {
+  if (!touchStart) return;
+  const dx = e.changedTouches[0].clientX - touchStart.x;
+  const dy = e.changedTouches[0].clientY - touchStart.y;
+  touchStart = null;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) turn(dx < 0 ? 1 : -1);
+}, {passive:true});
+bookContainer.addEventListener('touchcancel', () => { touchStart = null; }, {passive:true});
+mobileQuery.addEventListener('change', () => { clearTurn(); leaf = normalizedLeaf(leaf); render(); });
+function readLocation() {
+  clearTurn();
+  const match = location.hash.match(/^#page-(\d+)$/);
+  leaf = normalizedLeaf(match ? Number(match[1]) : 0);
+  render();
+}
+window.addEventListener('hashchange', readLocation);
+readLocation();
+</script>
+</body>
+</html>
